@@ -8,7 +8,7 @@ A monorepo for small, self-hosted measurement conversion tools.
 | --- | --- | --- |
 | [`mm-inches/`](mm-inches/) | Length | Available |
 | [`volume/`](volume/) | Volume | Planned |
-| [`weight/`](weight/) | Weight | Planned |
+| [`weight/`](weight/) | Weight (grams and ounces) | Available |
 
 Each converter is kept in its own directory with its own application code,
 tests, container definition, deployment manifests, and documentation. Shared
