@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert between grams and avoirdupois ounces with decimal accuracy control.">
+  <title>Benchmarks — Weight Converter</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">SHOP REFERENCE / WEIGHT</p>
+        <h1>Benchmarks</h1>
+      </div>
+      <p class="instruction">Enter a measurement in any row. Every other unit updates automatically.</p>
+    </header>
+
+    <section class="accuracy" aria-labelledby="accuracy-heading">
+      <h2 id="accuracy-heading">Accuracy</h2>
+      <label>
+        <span>Decimals</span>
+        <select id="decimal-places">
+          <option value="0">Whole numbers</option>
+          <option value="1">1 place</option>
+          <option value="2">2 places</option>
+          <option value="3">3 places</option>
+          <option value="4" selected>4 places</option>
+          <option value="5">5 places</option>
+          <option value="6">6 places</option>
+        </select>
+      </label>
+      <details class="unit-picker">
+        <summary>Displayed units <strong id="selected-unit-count">2</strong></summary>
+        <fieldset>
+          <legend>Choose the rows to show</legend>
+          <label class="check-row"><input type="checkbox" data-unit-toggle="grams" checked><span>Grams</span><small>g</small></label>
+          <label class="check-row"><input type="checkbox" data-unit-toggle="ounces" checked><span>Ounces</span><small>oz</small></label>
+          <button type="button" id="restore-default-units">Use defaults</button>
+        </fieldset>
+      </details>
+    </section>
+
+    <section class="converter" aria-label="Weight conversion values">
+      <div class="converter-heading" aria-hidden="true">
+        <span>Measurement</span>
+        <span>Value</span>
+      </div>
+      <div class="measurement active" data-unit="grams">
+        <label for="grams"><span>Grams</span><small>g</small></label>
+        <div class="input-wrap"><input id="grams" inputmode="decimal" autocomplete="off" aria-describedby="status"><span class="unit-mark">g</span></div>
+      </div>
+      <div class="measurement" data-unit="ounces">
+        <label for="ounces"><span>Ounces</span><small>oz</small></label>
+        <div class="input-wrap"><input id="ounces" inputmode="decimal" autocomplete="off" aria-describedby="status"><span class="unit-mark">oz</span></div>
+      </div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+  </main>
+</body>
+</html>
