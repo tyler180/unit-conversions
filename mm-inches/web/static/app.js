@@ -5,9 +5,10 @@ const status = document.querySelector("#status");
 const unitToggles = [...document.querySelectorAll("[data-unit-toggle]")];
 const selectedUnitCount = document.querySelector("#selected-unit-count");
 const restoreDefaultUnits = document.querySelector("#restore-default-units");
-const defaultUnits = ["millimeters", "fractional-inches", "decimal-inches"];
-const unitPreferenceKey = "benchmarks.displayedUnits";
-let sourceInput = document.querySelector("#millimeters");
+const defaultUnits = unitToggles.filter(toggle => toggle.defaultChecked).map(toggle => toggle.dataset.unitToggle);
+const prefix = location.pathname === "/" ? "" : location.pathname;
+const unitPreferenceKey = "benchmarks.displayedUnits" + prefix.replace("/", ".");
+let sourceInput = inputs[0];
 let requestNumber = 0;
 let debounceTimer;
 
@@ -48,7 +49,7 @@ function applyDisplayedUnits({ save = false } = {}) {
 
   if (sourceInput.closest(".measurement").hidden) {
     const nextInput = visibleRows[0]?.querySelector("input");
-    if (nextInput?.value.trim()) setActive(nextInput);
+    if (nextInput) setActive(nextInput);
   }
   if (save) storeUnits(selected);
 }
@@ -64,20 +65,21 @@ async function convert() {
   const thisRequest = ++requestNumber;
   const value = sourceInput.value.trim();
   if (!value) {
+    inputs.forEach(input => { input.value = ""; });
     status.textContent = "Enter a value to convert.";
     status.className = "status";
     return;
   }
 
   try {
-    const response = await fetch("/api/convert", {
+    const response = await fetch(prefix + "/api/convert", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         unit: sourceInput.id,
         value,
         decimalPlaces: Number(decimalPlaces.value),
-        fractionDenominator: Number(fractionDenominator.value),
+        fractionDenominator: Number(fractionDenominator?.value ?? 0),
       }),
     });
     const data = await response.json();
@@ -91,7 +93,7 @@ async function convert() {
       const nextInput = document.querySelector(".measurement:not([hidden]) input");
       if (nextInput) setActive(nextInput);
     }
-    status.textContent = `Using ${decimalPlaces.value} decimal places and the nearest 1/${fractionDenominator.value} inch.`;
+    status.textContent = fractionDenominator ? `Using ${decimalPlaces.value} decimal places and the nearest 1/${fractionDenominator.value} inch.` : `Using ${decimalPlaces.value} decimal places.`;
     status.className = "status";
   } catch (error) {
     if (thisRequest !== requestNumber) return;
@@ -101,6 +103,7 @@ async function convert() {
 }
 
 function queueConversion() {
+  ++requestNumber;
   window.clearTimeout(debounceTimer);
   debounceTimer = window.setTimeout(convert, 120);
 }
@@ -114,7 +117,7 @@ inputs.forEach((input) => {
 });
 
 decimalPlaces.addEventListener("change", convert);
-fractionDenominator.addEventListener("change", convert);
+fractionDenominator?.addEventListener("change", convert);
 
 const initialUnits = new Set(savedUnits());
 unitToggles.forEach((toggle) => {
@@ -140,4 +143,5 @@ restoreDefaultUnits.addEventListener("click", () => {
 });
 
 applyDisplayedUnits();
+setActive(sourceInput);
 convert();

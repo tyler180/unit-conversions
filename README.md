@@ -6,12 +6,11 @@ A monorepo for small, self-hosted measurement conversion tools.
 
 | Directory | Measurement | Status |
 | --- | --- | --- |
-| [`mm-inches/`](mm-inches/) | Length | Available |
-| [`volume/`](volume/) | Volume | Planned |
+| [`mm-inches/`](mm-inches/) | Length, weight and volume at units.749rmw.com | Available |
+| [`volume/`](volume/) | Volume documentation | Included in mm-inches |
 | [`weight/`](weight/) | Weight (grams and ounces) | Available |
 
-Each converter is kept in its own directory with its own application code,
-tests, container definition, deployment manifests, and documentation. Shared
+The combined app serves length at `/`, weight at `/weight` and volume at `/volume`. The standalone weight service remains available independently. Shared
 repository automation lives in `.github/` and is scoped to the converter it
 builds.
 
