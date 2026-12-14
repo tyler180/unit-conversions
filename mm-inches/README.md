@@ -1,4 +1,4 @@
-# Benchmarks unit converter
+# Units unit converter
 
 A small, self-contained Go web app for converting length (`/`), weight (`/weight`) and volume (`/volume`). Weight uses avoirdupois ounces and volume uses US customary liquid measures. Enter a value in any row and the remaining rows update automatically. Fractional inches can be rounded to standard shop increments from 1/2 through 1/64. The displayed units can be customized per browser; millimeters, fractional inches, and decimal inches are shown by default.
 
