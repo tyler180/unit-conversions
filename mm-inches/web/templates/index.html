@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Convert metric and imperial lengths with decimal and fractional accuracy controls.">
-  <title>Benchmarks — Length Converter</title>
+  <meta name="description" content="Convert length, weight and volume with adjustable precision.">
+  <title>Benchmarks — {{.Name}} Converter</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/app.js" defer></script>
@@ -13,11 +13,16 @@
   <main class="shell">
     <header class="masthead">
       <div>
-        <p class="eyebrow">SHOP REFERENCE / LENGTH</p>
+        <p class="eyebrow">SHOP REFERENCE</p>
         <h1>Benchmarks</h1>
       </div>
       <p class="instruction">Enter a measurement in any row. Every other unit updates automatically.</p>
     </header>
+    <nav class="categories" aria-label="Conversion type">
+      <a href="/" {{if eq .Name "Length"}}aria-current="page"{{end}}>Length</a>
+      <a href="/weight" {{if eq .Name "Weight"}}aria-current="page"{{end}}>Weight</a>
+      <a href="/volume" {{if eq .Name "Volume"}}aria-current="page"{{end}}>Volume</a>
+    </nav>
 
     <section class="accuracy" aria-labelledby="accuracy-heading">
       <h2 id="accuracy-heading">Accuracy</h2>
@@ -33,6 +38,7 @@
           <option value="6">6 places</option>
         </select>
       </label>
+      {{if not .Units}}
       <label>
         <span>Fractions</span>
         <select id="fraction-denominator">
@@ -44,10 +50,14 @@
           <option value="64">Nearest 1/64</option>
         </select>
       </label>
+      {{end}}
       <details class="unit-picker">
-        <summary>Displayed units <strong id="selected-unit-count">3</strong></summary>
+        <summary>Displayed units <strong id="selected-unit-count"></strong></summary>
         <fieldset>
           <legend>Choose the rows to show</legend>
+          {{if .Units}}{{range .Units}}
+          <label class="check-row"><input type="checkbox" data-unit-toggle="{{.ID}}" {{if .Default}}checked{{end}}><span>{{.Name}}</span><small>{{.Symbol}}</small></label>
+          {{end}}{{else}}
           <label class="check-row"><input type="checkbox" data-unit-toggle="millimeters" checked><span>Millimeters</span><small>mm</small></label>
           <label class="check-row"><input type="checkbox" data-unit-toggle="centimeters"><span>Centimeters</span><small>cm</small></label>
           <label class="check-row"><input type="checkbox" data-unit-toggle="meters"><span>Meters</span><small>m</small></label>
@@ -56,16 +66,23 @@
           <label class="check-row"><input type="checkbox" data-unit-toggle="feet"><span>Decimal feet</span><small>ft</small></label>
           <label class="check-row"><input type="checkbox" data-unit-toggle="feet-inches"><span>Feet + inches</span><small>ft + in</small></label>
           <label class="check-row"><input type="checkbox" data-unit-toggle="yards"><span>Yards</span><small>yd</small></label>
+          {{end}}
           <button type="button" id="restore-default-units">Use defaults</button>
         </fieldset>
       </details>
     </section>
 
-    <section class="converter" aria-label="Length conversion values">
+    <section class="converter" aria-label="{{.Name}} conversion values">
       <div class="converter-heading" aria-hidden="true">
         <span>Measurement</span>
         <span>Value</span>
       </div>
+      {{if .Units}}{{range .Units}}
+      <div class="measurement" data-unit="{{.ID}}" {{if not .Default}}hidden{{end}}>
+        <label for="{{.ID}}"><span>{{.Name}}</span><small>{{.Symbol}}</small></label>
+        <div class="input-wrap"><input id="{{.ID}}" inputmode="decimal" autocomplete="off" aria-describedby="status"><span class="unit-mark">{{.Symbol}}</span></div>
+      </div>
+      {{end}}{{else}}
       <div class="measurement active" data-unit="millimeters">
         <label for="millimeters"><span>Millimeters</span><small>mm</small></label>
         <div class="input-wrap"><input id="millimeters" inputmode="decimal" autocomplete="off" aria-describedby="status"><span class="unit-mark">mm</span></div>
@@ -100,6 +117,7 @@
         <label for="yards"><span>Yards</span><small>yd</small></label>
         <div class="input-wrap"><input id="yards" inputmode="decimal" autocomplete="off" aria-describedby="status"><span class="unit-mark">yd</span></div>
       </div>
+      {{end}}
     </section>
     <p id="status" class="status" role="status" aria-live="polite">Ready</p>
   </main>

@@ -1,6 +1,6 @@
 # Benchmarks unit converter
 
-A small, self-contained Go web app for converting common metric and imperial length measurements. Enter a value in any row and the remaining rows update automatically. Fractional inches can be rounded to standard shop increments from 1/2 through 1/64. The displayed units can be customized per browser; millimeters, fractional inches, and decimal inches are shown by default.
+A small, self-contained Go web app for converting length (`/`), weight (`/weight`) and volume (`/volume`). Weight uses avoirdupois ounces and volume uses US customary liquid measures. Enter a value in any row and the remaining rows update automatically. Fractional inches can be rounded to standard shop increments from 1/2 through 1/64. The displayed units can be customized per browser; millimeters, fractional inches, and decimal inches are shown by default.
 
 This app is one component of the `unit-conversions` repository. The commands
 below are run from this `mm-inches` directory unless noted otherwise.
