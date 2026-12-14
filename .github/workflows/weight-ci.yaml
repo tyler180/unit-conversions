@@ -7,10 +7,12 @@ on:
     paths:
       - weight/**
       - .github/workflows/weight-ci.yaml
+      - .github/workflows/weight-release.yaml
   pull_request:
     paths:
       - weight/**
       - .github/workflows/weight-ci.yaml
+      - .github/workflows/weight-release.yaml
   workflow_dispatch:
   workflow_call:
 
