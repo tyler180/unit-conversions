@@ -265,3 +265,26 @@ select {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.categories {
+  display: flex;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 4px;
+  max-width: 440px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.categories a {
+  flex: 1;
+  padding: 12px 0;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--green);
+  border-radius: 8px;
+}
+.categories a:hover { background: var(--accent-soft); }
+.categories a[aria-current] { background: var(--green); color: white; }
+.categories a:focus-visible { outline: 3px solid var(--accent); }

@@ -44,6 +44,9 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /", s.handleIndex)
 	mux.HandleFunc("POST /api/convert", s.handleConvert)
+	for _, path := range []string{"/weight", "/volume"} {
+		mux.HandleFunc("POST "+path+"/api/convert", s.handleConvert)
+	}
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		_, _ = w.Write([]byte("ok\n"))
@@ -70,9 +73,14 @@ func main() {
 	}
 }
 
-func (s *server) handleIndex(w http.ResponseWriter, _ *http.Request) {
+func (s *server) handleIndex(w http.ResponseWriter, r *http.Request) {
+	page, ok := categories[r.URL.Path]
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if err := s.index.ExecuteTemplate(w, "index.html", nil); err != nil {
+	if err := s.index.ExecuteTemplate(w, "index.html", page); err != nil {
 		http.Error(w, "unable to render page", http.StatusInternalServerError)
 	}
 }
@@ -93,7 +101,8 @@ func (s *server) handleConvert(w http.ResponseWriter, r *http.Request) {
 		writeJSONError(w, "Decimal accuracy must be between 0 and 6 places.", http.StatusBadRequest)
 		return
 	}
-	if !validDenominator(req.FractionDenominator) {
+	page := categories[strings.TrimSuffix(r.URL.Path, "/api/convert")]
+	if len(page.Units) == 0 && !validDenominator(req.FractionDenominator) {
 		writeJSONError(w, "Fraction accuracy must be 1/2, 1/4, 1/8, 1/16, 1/32, or 1/64.", http.StatusBadRequest)
 		return
 	}
@@ -103,7 +112,12 @@ func (s *server) handleConvert(w http.ResponseWriter, r *http.Request) {
 		writeJSONError(w, err.Error(), http.StatusBadRequest)
 		return
 	}
-	values, err := convertFrom(req.Unit, value, req.DecimalPlaces, req.FractionDenominator)
+	var values map[string]string
+	if len(page.Units) > 0 {
+		values, err = page.convert(req.Unit, value, req.DecimalPlaces)
+	} else {
+		values, err = convertFrom(req.Unit, value, req.DecimalPlaces, req.FractionDenominator)
+	}
 	if err != nil {
 		writeJSONError(w, err.Error(), http.StatusBadRequest)
 		return
