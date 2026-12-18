@@ -7,6 +7,7 @@ A monorepo for small, self-hosted measurement conversion tools.
 | Directory | Measurement | Status |
 | --- | --- | --- |
 | [`mm-inches/`](mm-inches/) | Length, weight and volume | Available |
+| [`ios/`](ios/) | Native iPhone app for length, weight and volume | Available |
 | [`volume/`](volume/) | Volume documentation | Included in mm-inches |
 | [`weight/`](weight/) | Weight (grams and ounces) | Available |
 

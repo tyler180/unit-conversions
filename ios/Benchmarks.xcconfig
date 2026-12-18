@@ -1,0 +1,16 @@
+PRODUCT_NAME = Benchmarks
+PRODUCT_BUNDLE_IDENTIFIER = com.tyler180.Benchmarks
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 2
+SWIFT_VERSION = 5.0
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+TARGETED_DEVICE_FAMILY = 1
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+CODE_SIGN_STYLE = Automatic
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = Units
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+
+ALWAYS_SEARCH_USER_PATHS = NO

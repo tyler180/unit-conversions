@@ -1,2 +1,43 @@
 .DS_Store
 
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.netrc
+.npmrc
+.aws/
+.ssh/
+.kube/
+kubeconfig
+kubeconfig.*
+secrets/
+secrets.*
+!secrets.example.*
+credentials
+credentials.*
+!credentials.example.*
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.csr
+*.kdbx
+*.tfstate
+*.tfstate.*
+id_rsa
+id_ed25519
+
+# Local signing settings and build outputs
+*.local.xcconfig
+*.xcarchive/
+*.ipa
+*.dSYM/
